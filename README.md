@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# DeniTracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A mobile-first dashboard for tracking customer debts, payments, and WhatsApp reminders.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Create a production build with `npm run build`.
+
+## Deploy to GitHub Pages
+
+The Vite base path is configured for this repository (`/denitracker-/`). Publish the `dist` build to the `gh-pages` branch with:
+
+```bash
+npm run deploy
+```
+
+In the repository's **Settings → Pages**, choose **Deploy from a branch**, then select `gh-pages` and `/(root)`.
+
+## Data and backend
+
+The current interface uses sample data persisted in the browser's local storage. The SQL migration under `supabase/migrations` defines a starting schema and row-level security policies; Supabase authentication and live database operations still need to be connected before using this for real financial records.
+
+The `.env.example` contains placeholders only. Never commit Supabase service-role keys or other private credentials.
