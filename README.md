@@ -21,8 +21,12 @@ npm run deploy
 
 In the repository's **Settings → Pages**, choose **Deploy from a branch**, then select `gh-pages` and `/(root)`.
 
-## Data and backend
+## Supabase setup
 
-The current interface uses sample data persisted in the browser's local storage. The SQL migration under `supabase/migrations` defines a starting schema and row-level security policies; Supabase authentication and live database operations still need to be connected before using this for real financial records.
+1. Create a Supabase project and run the SQL migrations in `supabase/migrations` in order.
+2. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the project's API settings.
+3. Start the app with `npm run dev`, create an account, confirm the email if required by your Supabase Auth settings, and create a business workspace.
 
-The `.env.example` contains placeholders only. Never commit Supabase service-role keys or other private credentials.
+Sign-in, business setup, customers, debts, payments, and business settings use Supabase. Each workspace is scoped to its authenticated owner by row-level security. Demo data is not loaded or written to local storage.
+
+The `.env.example` contains placeholders only. The anon key is intended for client use with row-level security enabled; never expose or commit a service-role key or other private credentials. For production, add your deployed URL to Supabase Auth's allowed redirect URLs and configure email confirmation as appropriate.
