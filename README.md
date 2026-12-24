@@ -29,4 +29,4 @@ In the repository's **Settings → Pages**, choose **Deploy from a branch**, the
 
 Sign-in, business setup, customers, debts, payments, and business settings use Supabase. Each workspace is scoped to its authenticated owner by row-level security. Demo data is not loaded or written to local storage.
 
-The `.env.example` contains placeholders only. The anon key is intended for client use with row-level security enabled; never expose or commit a service-role key or other private credentials. For production, add your deployed URL to Supabase Auth's allowed redirect URLs and configure email confirmation as appropriate.
+The `.env.example` contains placeholders only. The anon/publishable key is intended for client use with row-level security enabled; never expose or commit a service-role key or other private credentials. For production, set the Supabase Auth Site URL and add `https://rancheliasomore.github.io/denitracker-/` to its allowed redirect URLs. Email confirmation links return to the deployed app.

@@ -262,7 +262,11 @@ function AuthPage({error,onError}:{error:string;onError:(message:string)=>void})
     const password = String(form.get('password'))
     const result = mode==='signin'
       ? await supabase.auth.signInWithPassword({email,password})
-      : await supabase.auth.signUp({email,password})
+      : await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: new URL(import.meta.env.BASE_URL,window.location.origin).toString() },
+      })
     setBusy(false)
     if (result.error) { onError(result.error.message); return }
     if (mode==='signup' && !result.data.session) setNotice('Check your email to confirm your account, then sign in.')
