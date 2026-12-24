@@ -24,7 +24,7 @@ In the repository's **Settings → Pages**, choose **Deploy from a branch**, the
 ## Supabase setup
 
 1. Create a Supabase project and run the SQL migrations in `supabase/migrations` in order.
-2. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the project's API settings.
+2. For local development, copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the project's API settings. The production build uses `.env.production`, which must contain the project's URL and publishable (formerly anon) key.
 3. Start the app with `npm run dev`, create an account, confirm the email if required by your Supabase Auth settings, and create a business workspace.
 
 Sign-in, business setup, customers, debts, payments, and business settings use Supabase. Each workspace is scoped to its authenticated owner by row-level security. Demo data is not loaded or written to local storage.
