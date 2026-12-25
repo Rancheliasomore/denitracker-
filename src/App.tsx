@@ -15,7 +15,7 @@ import './App.css'
 type Customer = { id:number; name:string; phone:string; email:string; notes:string; added:string }
 type Debt = { id:number; customerId:number; description:string; amount:number; paid:number; due:string; created:string; notes:string }
 type Payment = { id:number; customerId:number; debtId:number; amount:number; method:string; date:string; notes:string }
-type Business = { id:string; name:string; phone:string|null; email:string|null; location:string|null; currency:string; payment_instructions:string|null; mpesa_till_or_paybill:string|null; default_reminder_message:string|null }
+type Business = { id:string; name:string; phone:string|null; email:string|null; location:string|null; payment_instructions:string|null; mpesa_till_or_paybill:string|null; default_reminder_message:string|null }
 type View = 'Dashboard'|'Customers'|'Debts'|'Payments'|'Reminders'|'Reports'|'Subscription'|'Settings'
 
 const money = (n:number) => `KSh ${n.toLocaleString('en-KE')}`
@@ -125,7 +125,7 @@ function App() {
     const client = supabase
     if (!client || !session) return
     const form = new FormData(e.currentTarget)
-    const {data,error:createError} = await client.from('businesses').insert({owner_id:session.user.id,name:String(form.get('name')).trim(),currency:'KES'}).select('*').single()
+    const {data,error:createError} = await client.from('businesses').insert({owner_id:session.user.id,name:String(form.get('name')).trim()}).select('*').single()
     if (createError) { setError(createError.message); return }
     setBusiness(data)
   }
